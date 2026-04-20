@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The BOOGERS Talks</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 420px;
+}
+
+h1 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.categories button {
+    margin: 5px;
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background: #334155;
+    color: white;
+}
+
+.categories button.active {
+    background: #22c55e;
+    color: black;
+}
+
+.card {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 16px;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+}
+
+.highlight {
+    background: #22c55e;
+    color: black;
+    transform: scale(1.05);
+}
+
+.shuffle-btn {
+    margin-top: 20px;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #3b82f6;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.shuffle-btn:disabled {
+    background: #64748b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>The BOOGERS Talk</h1>
+
+    <div class="categories">
+        <button onclick="setCategory('puso', this)">❤️ Puso</button>
+        <button onclick="setCategory('diwa', this)">✨ Diwa</button>
+        <button onclick="setCategory('isip', this)">🧠 Isip</button>
+    </div>
+
+    <div id="card" class="card">
+        Pili muna ng kategorya...
+    </div>
+
+    <button id="shuffleBtn" class="shuffle-btn" onclick="startShuffle()" disabled>
+        Shuffle Question
+    </button>
+</div>
+
+<script>
+const data = {
+puso: [
+"Anong klaseng pagmamahal ang hinahanap mo?",
+"Kailan mo huling naramdaman na mahal ka?",
+"May taong mahal mo pero di mo masabi?",
+"Anong sakit ang hindi mo pa nalalampasan?",
+"Ano ang pinaka masakit na sinabi sayo?",
+"Ano ang pinaka masayang alaala mo sa pag-ibig?",
+"Mas takot ka ba sa iwan o hindi piliin?",
+"Ano ang love language mo?",
+"Anong klaseng relasyon ang gusto mo?",
+"Naranasan mo na bang masaktan dahil nagtiwala ka?",
+
+"Ano ang bagay na gusto mong marinig mula sa taong mahal mo?",
+"Ano ang hindi mo kayang patawarin?",
+"Kailan mo naramdaman na hindi ka sapat?",
+"Ano ang ginagawa mo kapag nasasaktan ka?",
+"Ano ang pinakamahirap kalimutan?",
+"May taong gusto mong balikan?",
+"Ano ang biggest regret mo sa pag-ibig?",
+"Ano ang nagpapaiyak sayo ngayon?",
+"Ano ang pinakaimportante sayo sa relasyon?",
+"Anong klaseng pagmamahal ang di mo na tatanggapin?",
+
+"Ano ang dahilan kung bakit ka natatakot magmahal?",
+"Ano ang bagay na gusto mong baguhin sa sarili mo sa relasyon?",
+"Ano ang pinakamatagal mong hinintay?",
+"Ano ang bagay na nagpapasaya sayo kahit simple lang?",
+"Ano ang pinaka genuine na naramdaman mo?",
+"Ano ang pinaka malaking sakripisyo mo sa pag-ibig?",
+"Ano ang hindi mo masabi sa taong mahal mo?",
+"Ano ang gusto mong maramdaman araw-araw?",
+"Ano ang nagpapagaan ng loob mo?",
+"Ano ang pinaka totoo mong nararamdaman ngayon?",
+
+"Ano ang ayaw mong maranasan ulit?",
+"Ano ang pinaka importante sa puso mo?",
+"Ano ang nagpapasakit sayo ngayon?",
+"Ano ang pinaka sincere na ginawa mo para sa iba?",
+"Ano ang bagay na gusto mong ibalik?",
+"Ano ang nagpapalambot ng puso mo?",
+"Ano ang pinakamatamis na alaala mo?",
+"Ano ang nagpapalungkot sayo?",
+"Ano ang bagay na di mo makalimutan?",
+"Ano ang gusto mong sabihin pero di mo magawa?",
+
+"Ano ang pinakanatatakot mong mangyari sa puso mo?",
+"Ano ang gusto mong maramdaman ngayon?",
+"Ano ang nagpapakilig sayo?",
+"Ano ang pinakamasakit mong alaala?",
+"Ano ang nagpapagaan ng pakiramdam mo?",
+"Ano ang pinakamasayang naramdaman mo?",
+"Ano ang kulang sayo ngayon?",
+"Ano ang hinahanap mo sa iba?",
+"Ano ang pinaka tunay mong gusto?",
+"Ano ang magpapasaya sayo ngayon?"
+],
+
+diwa: [
+"Ano ang purpose mo sa buhay?",
+"Naniniwala ka ba sa tadhana?",
+"Ano ang nagbibigay saysay sa buhay mo?",
+"Ano ang paniniwala mong unti-unting nagbabago?",
+"Ano ang tingin mong dahilan kung bakit ka nandito?",
+"Ano ang ibig sabihin ng ‘peace’ para sayo?",
+"Kailan ka huling nakaramdam ng kapayapaan?",
+"Ano ang pinakamalalim mong iniisip?",
+"Naniniwala ka ba sa second chances?",
+"Ano ang pinaka mahalagang lesson mo sa buhay?",
+
+"Ano ang tunay na kaligayahan para sayo?",
+"Ano ang bagay na gusto mong mahanap sa sarili mo?",
+"Ano ang nagbibigay lakas sayo?",
+"Ano ang paniniwala mong pinanghahawakan mo?",
+"Ano ang tingin mong mangyayari pagkatapos ng buhay?",
+"Ano ang pinakamatinding realization mo?",
+"Ano ang bagay na nagpapagulo ng isip mo?",
+"Ano ang hinahanap mo sa buhay?",
+"Ano ang nagbibigay liwanag sayo?",
+"Ano ang nagpapalalim ng pananaw mo?",
+
+"Ano ang gusto mong baguhin sa mundo?",
+"Ano ang pinaka malaking tanong mo sa buhay?",
+"Ano ang nagpapalakas ng loob mo?",
+"Ano ang nagpapahina sayo?",
+"Ano ang bagay na gusto mong maintindihan?",
+"Ano ang nagbibigay direksyon sayo?",
+"Ano ang pinakamahalagang prinsipyo mo?",
+"Ano ang bagay na di mo kayang isuko?",
+"Ano ang nagbibigay saysay sa paghihirap?",
+"Ano ang nagbibigay pag-asa sayo?",
+
+"Ano ang tingin mong tunay na layunin mo?",
+"Ano ang gusto mong maranasan bago ka mawala?",
+"Ano ang bagay na nagpapabago sayo?",
+"Ano ang gusto mong matutunan pa?",
+"Ano ang nagpapalawak ng isip mo?",
+"Ano ang pinakamatibay mong paniniwala?",
+"Ano ang nagbibigay inspirasyon sayo?",
+"Ano ang bagay na gusto mong tuklasin?",
+"Ano ang nagbibigay kahulugan sa buhay mo?",
+"Ano ang pinaniniwalaan mong totoo?",
+
+"Ano ang gusto mong ipaglaban?",
+"Ano ang nagbibigay saysay sa existence mo?",
+"Ano ang pinaka malalim mong tanong?",
+"Ano ang gusto mong maintindihan sa sarili mo?",
+"Ano ang nagpapagising sayo araw-araw?",
+"Ano ang nagbibigay direksyon sa buhay mo?",
+"Ano ang tunay mong hinahanap?",
+"Ano ang nagbibigay katahimikan sayo?",
+"Ano ang gusto mong maabot sa buhay?",
+"Ano ang nagpapabago ng pananaw mo?"
+],
+
+isip: [
+"Ano ang madalas mong iniisip bago matulog?",
+"Ano ang biggest fear mo?",
+"Ano ang bagay na overthink mo lagi?",
+"Ano ang nagpapastress sayo?",
+"Ano ang pinakamalaking problema mo ngayon?",
+"Ano ang gusto mong solusyon sa buhay mo?",
+"Ano ang nagpapagulo ng isip mo?",
+"Ano ang kinakatakutan mong mangyari?",
+"Ano ang nagpapahinto sayo sa goals mo?",
+"Ano ang gusto mong baguhin sa mindset mo?",
+
+"Ano ang madalas mong ikumpara sa sarili mo?",
+"Ano ang nagpapababa ng confidence mo?",
+"Ano ang gusto mong matutunan?",
+"Ano ang nagpapabagal sayo?",
+"Ano ang nagpapagising sayo sa gabi?",
+"Ano ang biggest decision mo?",
+"Ano ang nagpapahirap mag-decide?",
+"Ano ang pinaka practical na goal mo?",
+"Ano ang nagpapakaba sayo?",
+"Ano ang gusto mong ma-achieve?",
+
+"Ano ang pinaka challenging mong sitwasyon?",
+"Ano ang gusto mong i-improve sa sarili mo?",
+"Ano ang nagpapalakas ng loob mo?",
+"Ano ang nagpapahina ng focus mo?",
+"Ano ang pinaka importante mong goal?",
+"Ano ang nagpapagulo ng plano mo?",
+"Ano ang gusto mong simulan?",
+"Ano ang nagpapahinto sayo?",
+"Ano ang iniisip mong gawin pero di mo pa ginagawa?",
+"Ano ang nagpapahirap sayo mag move on?",
+
+"Ano ang pinaka logical mong desisyon?",
+"Ano ang gusto mong matutunan agad?",
+"Ano ang nagpapabago ng isip mo?",
+"Ano ang nagpapahirap sayo mag focus?",
+"Ano ang pinaka malaking risk na ginawa mo?",
+"Ano ang gusto mong planuhin?",
+"Ano ang nagpapabago ng perspective mo?",
+"Ano ang nagpapalakas ng isip mo?",
+"Ano ang gusto mong maayos sa buhay mo?",
+"Ano ang nagpapahirap sayo mag isip ng malinaw?",
+
+"Ano ang gusto mong maintindihan?",
+"Ano ang nagpapabigat ng isip mo?",
+"Ano ang gusto mong i-let go mentally?",
+"Ano ang nagpapalito sayo?",
+"Ano ang gusto mong i-improve sa thinking mo?",
+"Ano ang nagpapahirap sayo mag decide?",
+"Ano ang gusto mong ayusin ngayon?",
+"Ano ang nagpapabagal sa progress mo?",
+"Ano ang pinaka importanteng desisyon mo?",
+"Ano ang next step mo sa buhay?"
+]
+};
+
+let currentCategory = null;
+let isShuffling = false;
+
+function setCategory(category, btn) {
+    currentCategory = category;
+
+    document.querySelectorAll('.categories button')
+        .forEach(b => b.classList.remove('active'));
+
+    btn.classList.add('active');
+
+    document.getElementById("shuffleBtn").disabled = false;
+    document.getElementById("card").innerText = "Ready ka na? Shuffle mo na.";
+}
+
+function startShuffle() {
+    if (!currentCategory || isShuffling) return;
+
+    isShuffling = true;
+    const card = document.getElementById("card");
+    card.classList.remove("highlight");
+
+    const questions = data[currentCategory];
+
+    let duration = 5000;
+    let interval = 100;
+    let elapsed = 0;
+
+    const shuffle = setInterval(() => {
+        const randomIndex = Math.floor(Math.random() * questions.length);
+        card.innerText = questions[randomIndex];
+
+        elapsed += interval;
+
+        if (elapsed >= duration) {
+            clearInterval(shuffle);
+
+            const finalIndex = Math.floor(Math.random() * questions.length);
+            card.innerText = questions[finalIndex];
+
+            card.classList.add("highlight");
+            isShuffling = false;
+        }
+    }, interval);
+}
+</script>
+
+</body>
+</html>
